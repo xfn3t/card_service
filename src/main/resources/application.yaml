@@ -1,0 +1,40 @@
+spring:
+
+  mvc:
+    problemdetails:
+      enabled: true
+
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/carddb}
+    username: ${SPRING_DATASOURCE_USERNAME:card}
+    password: ${SPRING_DATASOURCE_PASSWORD:cardpass}
+  jpa:
+    hibernate:
+      ddl-auto: none
+    properties:
+      hibernate:
+        format_sql: true
+  liquibase:
+    change-log: classpath:db/migration/db.changelog-master.yaml
+
+server:
+  port: 8080
+
+app:
+  jwt:
+    secret: ${APP_JWT_SECRET:dCzpGkd72gmqdl7FLBtNRDripT7RioE9feYkkDiWsSYGTRtheRtacrCGR4}
+    access-exp-ms: 3600000
+    refresh-exp-ms: 2592000000
+  encryption:
+    master-key: ${APP_ENC_MASTER:I3ByoUNY6d8mImkgyoUp3vXtfZpB7C1neE4GveInqY3zHY4IMtdVmTQKcAnG62e}
+
+logging:
+  config: classpath:logback-spring.xml
+
+springdoc:
+  api-docs:
+    path: /v3/api/docs
+  swagger-ui:
+    path: /v3/swagger-ui.html
+    operationsSorter: method
+    tagsSorter: alpha

@@ -1,0 +1,11 @@
+databaseChangeLog:
+  - changeSet:
+      id: 007-indexes
+      author: em
+      changes:
+        - createIndex:
+            indexName: idx_cards_pan_hash
+            tableName: cards
+            columns:
+              - column:
+                  name: pan_hash

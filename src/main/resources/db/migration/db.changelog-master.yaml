@@ -1,0 +1,9 @@
+databaseChangeLog:
+  - include:
+      file: db/migration/v1.0/001-init-lookups.yaml
+  - include:
+      file: db/migration/v1.0/002-tables.yaml
+  - include:
+      file: db/migration/v1.0/003-indexes.yaml
+  - include:
+      file: db/migration/v1.0/004-seed.yaml

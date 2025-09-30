@@ -1,0 +1,42 @@
+databaseChangeLog:
+  - changeSet:
+      id: seed-roles-and-statuses
+      author: em
+      changes:
+        - insert:
+            tableName: roles
+            columns:
+              - column:
+                  name: name
+                  value: ADMIN
+        - insert:
+            tableName: roles
+            columns:
+              - column:
+                  name: name
+                  value: USER
+
+        - insert:
+            tableName: card_statuses
+            columns:
+              - column:
+                  name: name
+                  value: ACTIVE
+        - insert:
+            tableName: card_statuses
+            columns:
+              - column:
+                  name: name
+                  value: BLOCKED
+        - insert:
+            tableName: card_statuses
+            columns:
+              - column:
+                  name: name
+                  value: BLOCK_REQUESTED
+        - insert:
+            tableName: card_statuses
+            columns:
+              - column:
+                  name: name
+                  value: EXPIRED
